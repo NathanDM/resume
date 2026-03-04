@@ -1,0 +1,490 @@
+/* =============================================================
+   1. CSS Custom Properties
+   ============================================================= */
+:root {
+  --sidebar-bg: #1E2A3A;
+  --sidebar-text: #CBD5E1;
+  --accent: #4F6AF5;
+  --accent-light: #EEF0FE;
+  --body-text: #1F2D3D;
+  --body-muted: #64748B;
+  --page-bg: #F8F9FA;
+  --border: #E2E8F0;
+
+  --sidebar-width: 300px;
+  --container-max: 900px;
+  --radius: 6px;
+  --gap: 1.5rem;
+}
+
+/* =============================================================
+   2. Reset & Base
+   ============================================================= */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 15px;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  color: var(--body-text);
+  background: var(--page-bg);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+/* =============================================================
+   3. Layout
+   ============================================================= */
+.cv-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+
+.cv-container {
+  width: 100%;
+  max-width: var(--container-max);
+  display: grid;
+  grid-template-columns: var(--sidebar-width) 1fr;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 40px rgba(0, 0, 0, 0.12);
+  overflow: hidden;
+}
+
+/* =============================================================
+   4. Sidebar
+   ============================================================= */
+.sidebar {
+  background: var(--sidebar-bg);
+  color: var(--sidebar-text);
+  padding: 2.5rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* Profile */
+.profile__name {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.2;
+  margin-bottom: 0.35rem;
+}
+
+.profile__title {
+  font-size: 0.85rem;
+  font-weight: 300;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Sidebar section headings */
+.sidebar-section__title {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #94A3B8;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Contact */
+.contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.82rem;
+  color: var(--sidebar-text);
+}
+
+.contact-item .icon {
+  width: 16px;
+  flex-shrink: 0;
+  opacity: 0.7;
+}
+
+/* Skills */
+.skill-group {
+  margin-bottom: 0.85rem;
+}
+
+.skill-group__label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #94A3B8;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.4rem;
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.tag {
+  display: inline-block;
+  padding: 0.2rem 0.55rem;
+  border-radius: 99px;
+  font-size: 0.74rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.tag--dark {
+  background: rgba(79, 106, 245, 0.18);
+  color: #A5B4FC;
+  border: 1px solid rgba(79, 106, 245, 0.25);
+}
+
+/* Sidebar Speaking */
+.sidebar-speaking-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.sidebar-speaking-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.82rem;
+}
+
+.sidebar-speaking-item__event {
+  color: var(--sidebar-text);
+}
+
+.sidebar-speaking-item__year {
+  font-size: 0.72rem;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* =============================================================
+   5. Main Content
+   ============================================================= */
+.main {
+  padding: 2.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+}
+
+/* About */
+.about__text {
+  font-size: 0.88rem;
+  color: var(--body-muted);
+  line-height: 1.75;
+  border-left: 3px solid var(--accent);
+  padding-left: 1rem;
+  font-style: italic;
+}
+
+/* Section headings */
+.section__title {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--accent-light);
+}
+
+/* Timeline */
+.timeline {
+  position: relative;
+  padding-left: 1.5rem;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  background: var(--border);
+}
+
+.timeline-entry {
+  position: relative;
+  margin-bottom: 2rem;
+}
+
+.timeline-entry:last-child {
+  margin-bottom: 0;
+}
+
+.timeline-entry::before {
+  content: '';
+  position: absolute;
+  left: -1.5rem;
+  top: 6px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+.entry__header {
+  margin-bottom: 0.75rem;
+}
+
+.entry__role {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--body-text);
+}
+
+.entry__company {
+  font-size: 0.85rem;
+  color: var(--body-muted);
+  margin-top: 0.1rem;
+}
+
+.entry__company span {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.entry__period {
+  font-size: 0.75rem;
+  color: var(--body-muted);
+  font-weight: 400;
+  margin-top: 0.2rem;
+}
+
+.entry__highlights {
+  margin-bottom: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.entry__highlights li {
+  font-size: 0.85rem;
+  color: var(--body-text);
+  padding-left: 1rem;
+  position: relative;
+  line-height: 1.5;
+}
+
+.entry__highlights li::before {
+  content: '▸';
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-size: 0.7rem;
+  top: 0.15rem;
+}
+
+.entry__stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-top: 0.5rem;
+}
+
+.tag--light {
+  background: var(--accent-light);
+  color: var(--accent);
+  border: 1px solid rgba(79, 106, 245, 0.2);
+}
+
+/* Sub-entries (nested experiences) */
+.sub-entries {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.sub-entry {
+  border-left: 2px solid var(--border);
+  padding-left: 1rem;
+}
+
+.sub-entry__title {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--body-text);
+  margin-bottom: 0.3rem;
+}
+
+.sub-entry__subtitle {
+  font-size: 0.78rem;
+  color: var(--body-muted);
+  font-style: italic;
+  margin-bottom: 0.4rem;
+}
+
+/* Education */
+.edu-entry {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.edu-entry__degree {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.edu-entry__school {
+  font-size: 0.85rem;
+  color: var(--body-muted);
+}
+
+.edu-entry__year {
+  font-size: 0.78rem;
+  color: var(--accent);
+  font-weight: 500;
+}
+
+/* Speaking */
+.speaking-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.speaking-item {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+}
+
+.speaking-item__event {
+  font-weight: 600;
+  min-width: 160px;
+  flex-shrink: 0;
+}
+
+.speaking-item__year {
+  font-size: 0.75rem;
+  color: var(--accent);
+  font-weight: 500;
+  min-width: 36px;
+  flex-shrink: 0;
+}
+
+.speaking-item__detail {
+  color: var(--body-muted);
+  font-size: 0.82rem;
+}
+
+/* =============================================================
+   6. Responsive
+   ============================================================= */
+@media (max-width: 768px) {
+  .cv-wrapper {
+    padding: 0;
+    align-items: stretch;
+  }
+
+  .cv-container {
+    grid-template-columns: 1fr;
+    border-radius: 0;
+    box-shadow: none;
+    max-width: 100%;
+  }
+
+  .sidebar {
+    padding: 2rem 1.5rem;
+  }
+
+  .main {
+    padding: 2rem 1.5rem;
+  }
+
+  .speaking-item {
+    flex-wrap: wrap;
+    gap: 0.25rem;
+  }
+
+  .speaking-item__event {
+    min-width: unset;
+  }
+}
+
+/* =============================================================
+   7. Print
+   ============================================================= */
+@media print {
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
+  html, body {
+    font-size: 12px;
+  }
+
+  .cv-wrapper {
+    padding: 0;
+    min-height: unset;
+    background: #fff;
+  }
+
+  .cv-container {
+    max-width: 100%;
+    width: 100%;
+    box-shadow: none;
+    border-radius: 0;
+  }
+
+  .sidebar {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+    background: var(--sidebar-bg) !important;
+    color: var(--sidebar-text) !important;
+  }
+
+  .timeline-entry {
+    break-inside: avoid;
+  }
+
+  .sub-entry {
+    break-inside: avoid;
+  }
+
+  section {
+    break-inside: avoid;
+  }
+}
